@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crave Craft Kitchen | Banana Fried Rings</title>
+  <style>
+    :root {
+      --brown: #6b3f22;
+      --gold: #f4b942;
+      --cream: #fff8e8;
+      --light: #fffdf7;
+      --green: #5f7d32;
+      --text: #3c2a20;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--light);
+      line-height: 1.6;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 253, 247, 0.96);
+      border-bottom: 1px solid #eadfc9;
+      padding: 14px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--brown);
+    }
+
+    .logo span { color: var(--gold); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 22px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    nav a:hover { color: var(--green); }
+
+    .hero {
+      min-height: 82vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 70px 7%;
+      background:
+        radial-gradient(circle at 20% 20%, #fff1bf 0, transparent 28%),
+        radial-gradient(circle at 80% 30%, #f8e1a0 0, transparent 25%),
+        linear-gradient(135deg, #fff9e9, #fff2c8);
+    }
+
+    .hero-content { max-width: 850px; }
+
+    .badge {
+      display: inline-block;
+      background: #fff;
+      color: var(--green);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 15px rgba(107,63,34,.08);
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1;
+      color: var(--brown);
+      margin-bottom: 20px;
+    }
+
+    h1 span { color: var(--gold); }
+
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+
+    .hero .tagline {
+      font-size: 1.35rem;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 23px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      margin: 5px;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: var(--brown);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--brown);
+      border: 2px solid var(--brown);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    section {
+      padding: 75px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      color: var(--brown);
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+      color: #6d625a;
+    }
+
+    .about {
+      background: white;
+    }
+
+    .about-grid {
+      max-width: 1050px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .story-card {
+      background: var(--cream);
+      border-radius: 18px;
+      padding: 30px;
+      border: 1px solid #f0dfb8;
+    }
+
+    .story-card h3 {
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    .product-card {
+      max-width: 850px;
+      margin: auto;
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 10px 35px rgba(60,42,32,.1);
+      border: 1px solid #eee4d4;
+    }
+
+    .product-visual {
+      min-height: 280px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #ffe89a, #f5bd4e);
+      font-size: 6rem;
+    }
+
+    .product-info {
+      padding: 30px;
+      text-align: center;
+    }
+
+    .price {
+      color: var(--green);
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 10px 0;
+    }
+
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .price-option {
+      position: relative;
+      background: var(--cream);
+      border: 1px solid #f0dfb8;
+      border-radius: 15px;
+      padding: 20px;
+    }
+
+    .price-option h4 {
+      color: var(--brown);
+      margin-bottom: 5px;
+      font-size: 1.1rem;
+    }
+
+    .bundle-price {
+      color: var(--green);
+      font-size: 1.8rem;
+      font-weight: 900;
+    }
+
+    .price-option.best {
+      border: 2px solid var(--gold);
+      background: #fff8df;
+    }
+
+    .best-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--brown);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: .7rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      max-width: 1050px;
+      margin: 35px auto 0;
+    }
+
+    .feature {
+      background: var(--cream);
+      padding: 25px;
+      text-align: center;
+      border-radius: 16px;
+    }
+
+    .feature .icon { font-size: 2rem; margin-bottom: 8px; }
+
+    .values {
+      background: #f8f1df;
+    }
+
+    .value-grid {
+      max-width: 1000px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .value {
+      background: white;
+      border-radius: 18px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .value h3 { color: var(--brown); margin-bottom: 8px; }
+
+    .contact {
+      text-align: center;
+      background: var(--brown);
+      color: white;
+    }
+
+    .contact .section-title { color: white; }
+
+    .contact p { max-width: 700px; margin: 0 auto 20px; }
+
+    .contact-info {
+      display: inline-block;
+      background: rgba(255,255,255,.12);
+      padding: 20px 30px;
+      border-radius: 15px;
+      margin-top: 10px;
+    }
+
+    footer {
+      background: #4a2a18;
+      color: #f8e9c7;
+      text-align: center;
+      padding: 20px;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 750px) {
+      nav ul { display: none; }
+      .about-grid, .features, .value-grid {
+        grid-template-columns: 1fr;
+      }
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      section { padding: 55px 5%; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">Crave<span>Craft</span> Kitchen</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#product">Product</a></li>
+      <li><a href="#values">Values</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="badge">🍌 Fresh • Crispy • Affordable</div>
+      <h1>Crave <span>Craft</span> Kitchen</h1>
+      <p class="tagline"><strong>“With every bite, Everything just tastes right,”</strong></p>
+      <p>
+        Delicious Banana Fried Rings made for students, teachers,
+        and snack lovers looking for something affordable, tasty,
+        and convenient.
+      </p>
+      <a class="btn btn-primary" href="#product">See Our Product</a>
+      <a class="btn btn-secondary" href="#story">Our Story</a>
+    </div>
+  </section>
+
+  <section class="about" id="story">
+    <h2 class="section-title">Our Story</h2>
+    <p class="section-subtitle">
+      A simple idea turned into a flavorful business.
+    </p>
+
+    <div class="about-grid">
+      <div class="story-card">
+        <h3>Why We Started</h3>
+        <p>
+          Crave Craft Kitchen was created to provide students, teachers,
+          and other consumers with an affordable, delicious, and convenient
+          snack through our Banana Fried Rings.
+        </p>
+      </div>
+
+      <div class="story-card">
+        <h3>What Inspired Us</h3>
+        <p>
+          We were inspired by our families, teachers, and fellow students
+          who encouraged us to turn a simple food idea into a small business
+          that could serve our community.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="product">
+    <h2 class="section-title">Our Signature Product</h2>
+    <p class="section-subtitle">
+      A simple snack with a satisfying crunch and delicious banana flavor.
+    </p>
+
+    <div class="product-card">
+      <div class="product-visual">🍌🍩</div>
+      <div class="product-info">
+        <h3>Banana Fried Rings</h3>
+        <p>
+          Hot, crispy, and ready to enjoy. Our Banana Fried Rings are
+          prepared in-house using carefully prepared ingredients.
+        </p>
+
+        <div class="price">₱10 / skewer</div>
+        <p><strong>Solo Skewer:</strong> 3 Banana Fried Rings</p>
+
+        <div class="pricing-grid">
+          <div class="price-option">
+            <h4>📦 Snack Box</h4>
+            <div class="bundle-price">₱25</div>
+            <p>7 Banana Fried Rings</p>
+          </div>
+
+          <div class="price-option best">
+            <span class="best-badge">BEST VALUE</span>
+            <h4>🥡 Barkada Box</h4>
+            <div class="bundle-price">₱30</div>
+            <p>12 Banana Fried Rings</p>
+          </div>
+        </div>
+
+        <p><strong>Perfect for:</strong> Students • Teachers • Snack Lovers</p>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="icon">💰</div>
+        <h3>Budget-Friendly</h3>
+        <p>A snack that fits a student's budget.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🔥</div>
+        <h3>Freshly Prepared</h3>
+        <p>Prepared and cooked for a delicious snack experience.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🌱</div>
+        <h3>Local Ingredients</h3>
+        <p>Supporting the use of accessible local ingredients.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="values" id="values">
+    <h2 class="section-title">Our Core Values</h2>
+    <p class="section-subtitle">
+      The principles behind every snack we make.
+    </p>
+
+    <div class="value-grid">
+      <div class="value">
+        <h3>Passion-Fueled</h3>
+        <p>We put enthusiasm and dedication into our products and service.</p>
+      </div>
+
+      <div class="value">
+        <h3>Flavor-Filled</h3>
+        <p>We aim to provide a delicious and enjoyable snacking experience.</p>
+      </div>
+
+      <div class="value">
+        <h3>Service-Skilled</h3>
+        <p>We value friendly, efficient, and responsible customer service.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 class="section-title">Visit Crave Craft Kitchen</h2>
+    <p>
+      Looking for a quick and affordable snack? Come and try our
+      Banana Fried Rings!
+    </p>
+
+    <div class="contact-info">
+      📍 <strong>Poblacion 1, Esperanza St., Basud, Camarines Norte</strong><br>
+      🍌 Banana Fried Rings — <strong>₱10/skewer • ₱25/7-piece box • ₱30/12-piece box</strong>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Crave Craft Kitchen • “With every bite, Everything just tastes right,”
+  </footer>
+
+</body>
+</html>
